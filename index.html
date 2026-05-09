@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.json">
+  <title>PDF 笔记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ====== 文档列表视图 ====== -->
+  <div id="list-view">
+    <header id="list-header">
+      <h1>PDF 笔记</h1>
+      <button id="btn-new-doc">新建批注</button>
+    </header>
+    <div id="doc-list"></div>
+    <div id="list-empty">
+      <span class="empty-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      </span>
+      <p>点击上方"新建批注"开始</p>
+    </div>
+  </div>
+
+  <!-- ====== PDF 查看视图 ====== -->
+  <div id="pdf-view" style="display:none">
+    <header id="toolbar">
+      <button id="btn-back" class="btn-icon" title="返回列表">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span id="doc-name"></span>
+
+      <div class="spacer"></div>
+
+      <button id="btn-pen" class="tool" title="笔">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </button>
+      <button id="btn-eraser" class="tool" title="橡皮">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L14 2.2c.8-.8 2-.8 2.8 0L20 5.5c.8.8.8 2 0 2.8L11 17.5"/><line x1="7" y1="20" x2="14" y2="13"/></svg>
+      </button>
+      <button id="btn-highlighter" class="tool" title="荧光笔">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.25"/><line x1="12" y1="6" x2="12" y2="9"/><line x1="12" y1="14" x2="12" y2="19"/></svg>
+      </button>
+      <button id="btn-hand" class="tool active" title="滚动">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+      </button>
+
+      <div class="tool-sep"></div>
+
+      <input type="color" id="color-picker" value="#e74c3c" title="颜色">
+      <select id="line-width" title="粗细">
+        <option value="2">细</option>
+        <option value="4" selected>中</option>
+        <option value="8">粗</option>
+        <option value="12">很粗</option>
+        <option value="18">特大</option>
+        <option value="26">超大</option>
+      </select>
+
+      <div class="tool-sep"></div>
+
+      <button id="btn-undo" class="btn-icon" title="撤销">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+
+      <button id="btn-export" class="btn-icon" title="导出PDF">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+
+      <button id="btn-zoom-out" class="btn-icon" title="缩小">−</button>
+      <span id="zoom-level">100%</span>
+      <button id="btn-zoom-in" class="btn-icon" title="放大">+</button>
+      <span id="page-info"></span>
+    </header>
+
+    <main id="viewer">
+      <div id="pages-container"></div>
+    </main>
+  </div>
+
+  <input type="file" id="file-input" accept=".pdf" hidden>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+  <script src="lib/pdf.min.js"></script>
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "pdf-notes",
+  "version": "1.0.0",
+  "description": "免费的 PDF 手写标注工具",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
